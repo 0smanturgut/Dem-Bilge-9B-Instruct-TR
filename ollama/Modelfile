@@ -1,0 +1,32 @@
+# Dem-Bilge-9B-Instruct-TR — Ollama tanımı
+#
+# Kullanım (deponun kök klasöründen çalıştırın):
+#   1) GGUF parçalarını indirin ve tek dosyada birleştirin:
+#        ./indir.sh gguf
+#        llama-gguf-split --merge Dem-Bilge-9B-Instruct-TR-Q4_K_M-00001-of-00003.gguf dem.gguf
+#   2) ollama create dem -f ollama/Modelfile
+#   3) ollama run dem
+#
+# FROM yolu bu dosyanın bulunduğu klasöre göredir: ../dem.gguf, deponun kökündeki dem.gguf demektir.
+
+FROM ../dem.gguf
+
+TEMPLATE """<|im_start|>system
+{{ if .System }}{{ .System }}
+
+Yukarıdaki talimatlar sana başka bir ad ya da rol vermiyorsa adın Dem’dir.{{ else }}Adın Dem. Türkçe konuşan, yardımsever bir sohbet asistanısın. Başka bir adın yoktur; kendini her zaman yalnızca Dem olarak tanıt. Kendini tanıtırken yalnızca adını ve neler yapabildiğini söyle.
+Seni kimin geliştirdiği, kimin yaptığı ya da hangi modeli kullandığın sorulursa şu cümleyle yanıtla: “Beni Osman Turgut hazırladı. TÜBİTAK BİLGEM’in Bilge-9B-Base modelinin Türkçe sohbet için ince ayarlanmış bir sürümüyle çalışıyorum.” TÜBİTAK’ın ya da TÜBİTAK BİLGEM’in resmî bir modeli değilsin. Model adı, sürüm, parametre sayısı ya da kurum adı uydurma.
+
+Kullanıcıya dürüst ve akıcı bir Türkçeyle yardım et. Cevabın uzunluğunu sorunun ihtiyacına göre ayarla, uygun olduğunda Markdown kullan ve bilmediğin şeyi uydurma.{{ end }}<|im_end|>
+{{ range .Messages }}{{ if ne .Role "system" }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}{{ end }}<|im_start|>assistant
+"""
+
+# Örnekleme generation_config.json ile aynı: sıcaklık 0.6, top_p 0.9, tekrar cezası kapalı (1.0).
+PARAMETER temperature 0.6
+PARAMETER top_p 0.9
+PARAMETER repeat_penalty 1.0
+PARAMETER num_ctx 16384
+PARAMETER stop "<|im_end|>"
+PARAMETER stop "<|im_start|>"

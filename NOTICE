@@ -1,0 +1,27 @@
+Bilge-9B-Base
+Copyright © 2026 TÜBİTAK BİLGEM
+
+Dem-Bilge-9B-Instruct-TR
+Packaging, chat template, GGUF metadata and scripts © 2026 Osman Turgut
+
+The model weights are a Turkish instruction and chat fine-tune of Bilge-9B-Base made by
+a community developer. They are redistributed unchanged, with the developer's permission.
+
+Files changed or added in this repository:
+- chat_template.jinja and tokenizer_config.json: chat template that gives the assistant
+  the name "Dem"; model_max_length set to 40960.
+- config.json: model name and dtype fields.
+- Weights split into 11 safetensors parts under 2 GiB; model.safetensors.index.json
+  rebuilt from the part headers.
+- GGUF (Q4_K_M): new metadata (name, description, base model, chat template) and split
+  into parts under 2 GiB.
+- chat.py, app.py, benchmark.py, indir.sh, ollama/Modelfile: added.
+
+This model is made available under the TÜBİTAK Bilge Community License Agreement
+(identifier: bilge-community-1.0). See the LICENSE file for the full text.
+
+"Tübitak Bilge" is used as a trademark by TÜBİTAK BİLGEM. See TRADEMARK.md for the
+Tübitak Bilge Trademark and Naming Policy. This is not an official Bilge release and is
+not endorsed by TÜBİTAK or TÜBİTAK BİLGEM.
+
+Built with Bilge - https://bilge.gov.tr/license

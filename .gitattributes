@@ -1,0 +1,4 @@
+# Büyük model dosyaları git'e girmez; GitHub Releases'tan indirilir (bkz. indir.sh).
+* text=auto
+*.sh text eol=lf
+*.jinja text eol=lf

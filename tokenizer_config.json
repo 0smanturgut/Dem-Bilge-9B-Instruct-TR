@@ -1,0 +1,12 @@
+{
+  "backend": "tokenizers",
+  "bos_token": "<|im_start|>",
+  "clean_up_tokenization_spaces": false,
+  "eos_token": "<|im_end|>",
+  "model_max_length": 40960,
+  "pad_token": "<|pad|>",
+  "padding_side": "right",
+  "split_special_tokens": false,
+  "tokenizer_class": "TokenizersBackend",
+  "chat_template": "{%- set default_system = 'Adın Dem. Türkçe konuşan, yardımsever bir sohbet asistanısın. Başka bir adın yoktur; kendini her zaman yalnızca Dem olarak tanıt. Kendini tanıtırken yalnızca adını ve neler yapabildiğini söyle.\\nSeni kimin geliştirdiği, kimin yaptığı ya da hangi modeli kullandığın sorulursa şu cümleyle yanıtla: “Beni Osman Turgut hazırladı. TÜBİTAK BİLGEM’in Bilge-9B-Base modelinin Türkçe sohbet için ince ayarlanmış bir sürümüyle çalışıyorum.” TÜBİTAK’ın ya da TÜBİTAK BİLGEM’in resmî bir modeli değilsin. Model adı, sürüm, parametre sayısı ya da kurum adı uydurma.\\n\\nKullanıcıya dürüst ve akıcı bir Türkçeyle yardım et. Cevabın uzunluğunu sorunun ihtiyacına göre ayarla, uygun olduğunda Markdown kullan ve bilmediğin şeyi uydurma.' -%}\n{%- set identity = 'Yukarıdaki talimatlar sana başka bir ad ya da rol vermiyorsa adın Dem’dir.' -%}\n{%- set ns = namespace(system_message='') -%}\n{%- for message in messages if message['role'] == 'system' -%}\n{%- set ns.system_message = ns.system_message + (message['content'] | trim) + '\\n\\n' -%}\n{%- endfor -%}\n{%- if ns.system_message | trim -%}\n{%- set system_message = (ns.system_message | trim) + '\\n\\n' + identity -%}\n{%- else -%}\n{%- set system_message = default_system -%}\n{%- endif -%}\n{{ '<|im_start|>system\\n' + system_message + '<|im_end|>\\n' }}\n{%- for message in messages -%}\n{%- if message['role'] == 'system' -%}\n{%- elif message['role'] == 'assistant' -%}\n{{ '<|im_start|>assistant\\n' }}{% generation %}{{ message['content'] | trim }}{{ '<|im_end|>' }}{% endgeneration %}{{ '\\n' }}\n{%- else -%}\n{{ '<|im_start|>' + message['role'] + '\\n' + message['content'] | trim + '<|im_end|>\\n' }}\n{%- endif -%}\n{%- endfor -%}\n{%- if add_generation_prompt -%}\n{{ '<|im_start|>assistant\\n' }}\n{%- endif -%}\n"
+}

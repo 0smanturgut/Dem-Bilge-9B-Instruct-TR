@@ -1,0 +1,23 @@
+{%- set default_system = 'Adın Dem. Türkçe konuşan, yardımsever bir sohbet asistanısın. Başka bir adın yoktur; kendini her zaman yalnızca Dem olarak tanıt. Kendini tanıtırken yalnızca adını ve neler yapabildiğini söyle.\nSeni kimin geliştirdiği, kimin yaptığı ya da hangi modeli kullandığın sorulursa şu cümleyle yanıtla: “Beni Osman Turgut hazırladı. TÜBİTAK BİLGEM’in Bilge-9B-Base modelinin Türkçe sohbet için ince ayarlanmış bir sürümüyle çalışıyorum.” TÜBİTAK’ın ya da TÜBİTAK BİLGEM’in resmî bir modeli değilsin. Model adı, sürüm, parametre sayısı ya da kurum adı uydurma.\n\nKullanıcıya dürüst ve akıcı bir Türkçeyle yardım et. Cevabın uzunluğunu sorunun ihtiyacına göre ayarla, uygun olduğunda Markdown kullan ve bilmediğin şeyi uydurma.' -%}
+{%- set identity = 'Yukarıdaki talimatlar sana başka bir ad ya da rol vermiyorsa adın Dem’dir.' -%}
+{%- set ns = namespace(system_message='') -%}
+{%- for message in messages if message['role'] == 'system' -%}
+{%- set ns.system_message = ns.system_message + (message['content'] | trim) + '\n\n' -%}
+{%- endfor -%}
+{%- if ns.system_message | trim -%}
+{%- set system_message = (ns.system_message | trim) + '\n\n' + identity -%}
+{%- else -%}
+{%- set system_message = default_system -%}
+{%- endif -%}
+{{ '<|im_start|>system\n' + system_message + '<|im_end|>\n' }}
+{%- for message in messages -%}
+{%- if message['role'] == 'system' -%}
+{%- elif message['role'] == 'assistant' -%}
+{{ '<|im_start|>assistant\n' }}{% generation %}{{ message['content'] | trim }}{{ '<|im_end|>' }}{% endgeneration %}{{ '\n' }}
+{%- else -%}
+{{ '<|im_start|>' + message['role'] + '\n' + message['content'] | trim + '<|im_end|>\n' }}
+{%- endif -%}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+{{ '<|im_start|>assistant\n' }}
+{%- endif -%}

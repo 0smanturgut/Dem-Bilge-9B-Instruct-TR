@@ -1,0 +1,16 @@
+# Model dosyaları git'e girmez: GitHub Releases'ta dağıtılır (indir.sh)
+*.safetensors
+*.gguf
+!model.safetensors.index.json
+
+# Python
+.venv/
+_env/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Diğer
+.DS_Store
+*.log
+cache/

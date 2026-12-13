@@ -1,17 +1,19 @@
 #!/usr/bin/env bash
-# Dem model dosyalarını GitHub Releases'tan bu klasöre indirir ve SHA-256 ile doğrular.
+# Dem model dosyalarını bu klasöre indirir ve SHA-256 ile doğrular.
+# GGUF parçaları GitHub Releases'tan, bf16 ağırlıklar Hugging Face'ten iner.
 #
 #   ./indir.sh             # GGUF (Q4_K_M, ~5,5 GB): llama.cpp ve Ollama için
 #   ./indir.sh safetensors # bf16 ağırlıklar (~18 GB): transformers ve vLLM için
 #   ./indir.sh hepsi       # ikisi birden
 #
 # Yarıda kalan indirme kaldığı yerden sürer; doğru inmiş dosyalar atlanır.
-# Başka bir sürüm için: DEM_SURUM=v1.0.0 ./indir.sh
+# Başka bir GitHub sürümü için: DEM_SURUM=v1.0.0 ./indir.sh
 set -euo pipefail
 
 REPO="0smanturgut/Dem-Bilge-9B-Instruct-TR"
 SURUM="${DEM_SURUM:-v1.0.0}"
-ADRES="https://github.com/$REPO/releases/download/$SURUM"
+GITHUB="https://github.com/$REPO/releases/download/$SURUM"
+HF="https://huggingface.co/$REPO/resolve/main"
 
 cd "$(dirname "$0")"
 
@@ -31,6 +33,7 @@ for dosya in $(awk '{print $2}' SHA256SUMS.txt | grep -E "$desen"); do
     echo "✓ $dosya (zaten var)"
     continue
   fi
+  case "$dosya" in *.safetensors) ADRES="$HF" ;; *) ADRES="$GITHUB" ;; esac
   echo "↓ $dosya"
   if ! curl -fL --retry 5 --retry-delay 3 -C - -o "$dosya" "$ADRES/$dosya"; then
     echo "  kaldığı yerden sürmedi, baştan indiriliyor"

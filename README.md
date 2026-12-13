@@ -9,6 +9,7 @@
 [![Built with Bilge](https://img.shields.io/badge/Built%20with-Bilge-c8102e)](https://bilge.gov.tr/license)
 [![GGUF](https://img.shields.io/badge/GGUF-Q4__K__M%20%C2%B7%205%2C5%20GB-555)](#llamacpp)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Dem--Bilge--9B--Instruct--TR-ffcc4d)](https://huggingface.co/0smanturgut/Dem-Bilge-9B-Instruct-TR)
+[![Deneyin: bilge.cc](https://img.shields.io/badge/deneyin-bilge.cc-1f1f1f)](https://bilge.cc)
 
 </div>
 
@@ -23,6 +24,9 @@ ince ayarlanmış, 9 milyar parametreli bir sürümüdür.
 Bu depo, modeli kullanıma hazır bir asistana dönüştürür: modele **Dem** adını ve kimliğini veren
 sohbet şablonu, llama.cpp ve Ollama için hazır GGUF dosyaları, indirip doğrulayan bir betik,
 terminal ve tarayıcı arayüzleri.
+
+**Kurmadan denemek isterseniz:** bu model, [bilge.cc](https://bilge.cc) adresindeki ücretsiz ve üyeliksiz
+Türkçe yapay zekâ sohbet sitesi **Dem**'de çalışıyor. Tarayıcıdan açıp yazmanız yeterli.
 
 ```mermaid
 flowchart LR
@@ -42,6 +46,7 @@ flowchart LR
 | Sohbet biçimi | ChatML (`<\|im_start\|>` … `<\|im_end\|>`) |
 | Dosyalar | GGUF Q4_K_M, 5,5 GB · bf16 safetensors, 18 GB |
 | Lisans | [`bilge-community-1.0`](./LICENSE) |
+| Canlı deneme | [bilge.cc](https://bilge.cc) · ücretsiz, üyeliksiz sohbet sitesi |
 
 ## Hızlı başlangıç
 

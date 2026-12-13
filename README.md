@@ -223,8 +223,8 @@ Merhaba!<|im_end|>
 ## Eğitim
 
 Dem, Bilge-9B-Base üzerine Türkçe talimat ve çok turlu sohbet verisiyle yapılmış bir ince ayarın
-ağırlıklarını kullanır. İnce ayar bir topluluk geliştiricisinin çalışmasıdır; ağırlıklar onun izniyle
-ve değiştirilmeden dağıtılır. Bu depodaki katkı sohbet şablonu ve Dem kimliği, GGUF paketi, Ollama
+ağırlıklarını kullanır. İnce ayar bir topluluk geliştiricisinin çalışmasıdır; ağırlıklar değiştirilmeden,
+Bilge lisansı kapsamında dağıtılır. Bu depodaki katkı sohbet şablonu ve Dem kimliği, GGUF paketi, Ollama
 tanımı ve betiklerdir (ayrıntılı liste: [NOTICE](./NOTICE)).
 
 ## Dosyalar
@@ -293,7 +293,7 @@ bağlantısını koruyun. Eğitim veri setleri kendi lisanslarına tabidir.
 ## Teşekkür
 
 - **TÜBİTAK BİLGEM**: Bilge-9B-Base modelini herkese açık yayımladığı için.
-- **[merterbak](https://huggingface.co/merterbak)**: ince ayarı yaptığı ve ağırlıkların burada dağıtılmasına izin verdiği için.
+- **[merterbak](https://huggingface.co/merterbak)**: sohbet modelini geliştirdiği için.
 - **llama.cpp** topluluğu.
 
 ## Atıf
@@ -315,8 +315,8 @@ bağlantısını koruyun. Eğitim veri setleri kendi lisanslarına tabidir.
 
 **Dem** is an open Turkish chat assistant you can run locally: a Turkish instruction and multi-turn
 chat fine-tune of TÜBİTAK BİLGEM's [Bilge-9B-Base](https://huggingface.co/BILGEM-AI/Bilge-9B-base).
-The fine-tune is the work of a community developer and is redistributed unchanged with their
-permission. This repository adds a chat template that gives the assistant the name "Dem",
+The fine-tune is the work of a community developer and is redistributed unchanged under the
+Bilge Community License. This repository adds a chat template that gives the assistant the name "Dem",
 ready-made GGUF (Q4_K_M) files for llama.cpp and Ollama, a download and checksum script, and terminal
 and web chat scripts. Model files are attached to the
 [latest release](https://github.com/0smanturgut/Dem-Bilge-9B-Instruct-TR/releases/latest); run

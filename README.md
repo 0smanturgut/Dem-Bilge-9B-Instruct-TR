@@ -293,7 +293,7 @@ bağlantısını koruyun. Eğitim veri setleri kendi lisanslarına tabidir.
 ## Teşekkür
 
 - **TÜBİTAK BİLGEM**: Bilge-9B-Base modelini herkese açık yayımladığı için.
-- Ağırlıkların burada dağıtılmasına izin veren ince ayar geliştiricisine.
+- **[merterbak](https://huggingface.co/merterbak)**: ince ayarı yaptığı ve ağırlıkların burada dağıtılmasına izin verdiği için.
 - **llama.cpp** topluluğu.
 
 ## Atıf

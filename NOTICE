@@ -5,7 +5,8 @@ Dem-Bilge-9B-Instruct-TR
 Packaging, chat template, GGUF metadata and scripts © 2026 Osman Turgut
 
 The model weights are a Turkish instruction and chat fine-tune of Bilge-9B-Base made by
-a community developer. They are redistributed unchanged, with the developer's permission.
+merterbak (https://huggingface.co/merterbak). They are redistributed unchanged, with
+the developer's permission.
 
 Files changed or added in this repository:
 - chat_template.jinja and tokenizer_config.json: chat template that gives the assistant

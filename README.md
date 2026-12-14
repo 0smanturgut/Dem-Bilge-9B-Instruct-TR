@@ -15,8 +15,10 @@
 
 > **Built with Bilge** · <https://bilge.gov.tr/license>
 >
+> **Dem-Bilge-9B-Instruct-TR bağımsız bir çalışmadır; TÜBİTAK tarafından test edilmemiş ve onaylanmamıştır.**
+>
 > Bu model, TÜBİTAK BİLGEM'in geliştirdiği Bilge-9B-Base modelinden türetilmiştir. Resmî bir Bilge
-> sürümü değildir; TÜBİTAK veya TÜBİTAK BİLGEM ile bağlantılı değildir ve onlarca onaylanmış sayılmaz.
+> sürümü değildir ve TÜBİTAK veya TÜBİTAK BİLGEM ile bağlantılı değildir.
 
 **Dem**, TÜBİTAK BİLGEM'in Bilge-9B-Base modelinin Türkçe talimat ve çok turlu sohbet verisiyle
 ince ayarlanmış, 9 milyar parametreli bir sürümüdür.
@@ -339,7 +341,8 @@ and web chat scripts. GGUF parts are attached to the
 weights are on [Hugging Face](https://huggingface.co/0smanturgut/Dem-Bilge-9B-Instruct-TR); run `./indir.sh` (GGUF) or `./indir.sh safetensors` (bf16) to
 fetch and verify them, or `ollama run hf.co/0smanturgut/Dem-Bilge-9B-Instruct-TR-GGUF`.
 
-Built with Bilge · <https://bilge.gov.tr/license>. This is not an official Bilge release and is not
-affiliated with or endorsed by TÜBİTAK or TÜBİTAK BİLGEM.
+Built with Bilge · <https://bilge.gov.tr/license>. This is an independent work; it has not been tested
+or approved by TÜBİTAK. It is not an official Bilge release and is not affiliated with TÜBİTAK or
+TÜBİTAK BİLGEM.
 
 </details>
